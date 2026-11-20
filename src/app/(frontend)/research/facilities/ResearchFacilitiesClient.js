@@ -34,6 +34,10 @@ export default function ResearchFacilitiesClient({ facilities }) {
 
     return (
         <div className="py-8 sm:py-12 px-4 max-w-7xl mx-auto sm:px-6 lg:px-8">
+            {/* Click Note */}
+            <p className="mb-4 text-center text-sm text-gray-500">
+                * Click on a facility to get more details
+            </p>
 
             {/* High Priority Section */}
             {highPriority.length > 0 && (
@@ -94,6 +98,13 @@ export default function ResearchFacilitiesClient({ facilities }) {
                                         scope="col"
                                         className="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                                     >
+                                        Faculty In Charge
+                                    </th>
+
+                                    <th
+                                        scope="col"
+                                        className="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                    >
                                         Staff In Charge
                                     </th>
                                 </tr>
@@ -115,6 +126,11 @@ export default function ResearchFacilitiesClient({ facilities }) {
                                         </td>
 
                                         <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                                            {facility.research_facility_fic ||
+                                                "N/A"}
+                                        </td>
+
+                                        <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600">
                                             {facility.research_facility_staff_incharge ||
                                                 "N/A"}
                                         </td>
@@ -125,11 +141,6 @@ export default function ResearchFacilitiesClient({ facilities }) {
                     </div>
                 </div>
             </div>
-
-            {/* Click Note */}
-            <p className="mt-4 text-center text-sm text-gray-500">
-                * Click on a facility to get more details
-            </p>
 
             {/* Modal for Details */}
             {selectedFacility && (
